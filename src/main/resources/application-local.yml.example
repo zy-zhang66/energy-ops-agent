@@ -1,0 +1,15 @@
+# Copy this file to application-local.yml (gitignored) and keep secrets here, not in application.yml.
+# application.yml already reads DASHSCOPE_API_KEY from the environment, so normally this file
+# only needs the overrides below during tuning.
+
+spring:
+  ai:
+    openai:
+      api-key: ${DASHSCOPE_API_KEY}
+
+agent:
+  chunk-strategy: fixed-512
+  top-k: 4
+  similarity-threshold: 0.65
+  enable-rerank: false
+  system-prompt: system-v1.txt
