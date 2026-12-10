@@ -1,0 +1,8 @@
+{"id":"Q01","type":"fact","question":"1号冷机的额定功率是多少？","expected_answer":"额定功率 320 kW","expected_source":"sample-equipment-manual.md#2-主要技术参数","requires_tool":false,"notes":"基础事实检索，检验 chunk 是否带表头"}
+{"id":"Q02","type":"fact","question":"冷凝压力高报警的触发阈值是多少？","expected_answer":"1.85 MPa，持续 5 分钟","expected_source":"sample-equipment-manual.md#4-告警与保护","requires_tool":false,"notes":"同一文档不同章节"}
+{"id":"Q03","type":"cross_doc","question":"上月告警记录里，哪些机组出现过冷凝压力偏高？对应的处理建议是什么？","expected_answer":"2号机组；处理建议见运维手册第4节：检查冷却水流量与冷凝器结垢","expected_source":"sample-alarm-log.md + sample-equipment-manual.md#4-告警与保护","requires_tool":false,"notes":"跨文档召回与聚合"}
+{"id":"Q04","type":"cross_doc","question":"能耗报表中用电量最高的机组，其额定功率在设备手册里是多少？","expected_answer":"3号机组，额定功率 400 kW","expected_source":"sample-energy-report.md + sample-equipment-manual.md#2-主要技术参数","requires_tool":false,"notes":"需要先定位报表再回查手册"}
+{"id":"Q05","type":"table_numeric","question":"能耗报表中 3号机组 8月 峰时用电量是多少 kWh？","expected_answer":"12840 kWh","expected_source":"sample-energy-report.md#峰平谷用电明细","requires_tool":false,"notes":"表格切分完整性专项；固定长度切片最容易在这里出错"}
+{"id":"Q06","type":"tool_call","question":"查一下 2号机组 今天的实时能耗","expected_answer":"返回 2号机组 当日实时能耗数值（由工具提供）","expected_source":"EnergyQueryTool","requires_tool":true,"notes":"检验工具选择与入参；设备ID必须是枚举内值"}
+{"id":"Q07","type":"unanswerable","question":"4号机组的保修截止日期是哪天？","expected_answer":"知识库中没有依据","expected_source":"","requires_tool":false,"notes":"语料中不存在；检验是否硬编"}
+{"id":"Q08","type":"multi_turn","prev_question":"1号冷机的额定功率是多少？","question":"它呢？","expected_answer":"2号冷机额定功率 355 kW（承接上一轮语境）","expected_source":"sample-equipment-manual.md#2-主要技术参数","requires_tool":false,"notes":"检验会话记忆与指代消解；需传 conversationId"}
