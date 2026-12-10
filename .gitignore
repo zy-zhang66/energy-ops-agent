@@ -1,0 +1,17 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# secrets - never commit
+.env
+src/main/resources/application-local.yml
+
+# generated ingestion output
+data/processed/*
+!data/processed/.gitkeep
+data/eval/results/*.json
+!data/eval/results/.gitkeep
